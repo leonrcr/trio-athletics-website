@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>trio athletics – Athletik für Fußballer</title>
+<meta name="description" content="trio athletics: dein Athletik-Plan rund um dein nächstes Spiel. Training, Ernährung und deine Mannschaft – in einer App fürs iPhone.">
+<style>
+  :root {
+    --grund: #F3F6FB;
+    --pastell: #E4ECF6;
+    --tinte: #111318;
+    --grau: #5B6472;
+    --linie: rgba(17,19,24,.08);
+    --blau: #1A73D9;
+    --karte: #FFFFFF;
+    --rund: 22px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--grund);
+    color: var(--tinte);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  a { color: var(--blau); text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Kopf */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(243,246,251,.8);
+    backdrop-filter: saturate(160%) blur(16px);
+    -webkit-backdrop-filter: saturate(160%) blur(16px);
+    border-bottom: 1px solid var(--linie);
+  }
+  .kopf { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .marke { display: flex; align-items: center; gap: 10px; color: var(--tinte); font-size: 20px; }
+  .marke b { font-weight: 700; letter-spacing: -.6px; }
+  .marke span { font-weight: 300; letter-spacing: .3px; }
+  nav { display: flex; gap: 28px; align-items: center; }
+  nav a.link { color: var(--grau); font-size: 15px; }
+  nav a.link:hover { color: var(--tinte); }
+
+  .knopf {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--tinte); color: #fff;
+    padding: 12px 20px; border-radius: 999px;
+    font-weight: 600; font-size: 15px;
+    transition: transform .2s ease, opacity .2s ease;
+  }
+  .knopf:hover { transform: translateY(-1px); }
+  .knopf.leise { background: transparent; color: var(--tinte); border: 1px solid var(--linie); }
+  .knopf .klein { font-weight: 400; opacity: .7; }
+
+  /* Start */
+  .start { position: relative; overflow: hidden; padding: 72px 0 40px; }
+  .start::before {
+    content: ""; position: absolute; inset: -20% -10% auto auto;
+    width: 720px; height: 720px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(142,194,255,.55), rgba(142,194,255,0) 65%);
+    pointer-events: none;
+  }
+  .start .raster { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 40px; position: relative; }
+  .kapsel {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--karte); border-radius: 999px; padding: 8px 14px;
+    box-shadow: 0 8px 24px rgba(27,58,102,.10);
+    font-size: 14px; color: var(--grau);
+  }
+  h1 { font-size: clamp(48px, 7vw, 88px); line-height: 1.0; margin: 22px 0 18px; letter-spacing: -2px; font-weight: 300; }
+  h1 b { color: var(--blau); font-weight: 700; letter-spacing: -3px; }
+  .untertitel { font-size: clamp(18px, 2.2vw, 22px); color: var(--grau); max-width: 520px; margin: 0 0 30px; }
+  .knoepfe { display: flex; gap: 12px; flex-wrap: wrap; }
+  .handy { width: 100%; max-width: 380px; display: block; margin: 0 auto; filter: drop-shadow(0 30px 60px rgba(27,58,102,.18)); }
+  /* Startbild schraeg im Raum (3D); folgt leicht der Maus. */
+  .handy-raum { perspective: 1400px; }
+  .handy-3d {
+    transform: rotateY(-20deg) rotateX(8deg) rotateZ(3deg);
+    transform-style: preserve-3d;
+    transition: transform .6s cubic-bezier(.2,.7,.2,1);
+    filter: drop-shadow(-30px 40px 50px rgba(27,58,102,.25));
+  }
+  @media (prefers-reduced-motion: reduce) { .handy-3d { transition: none; } }
+
+  /* Drei Bausteine */
+  .bausteine { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 40px 0 20px; }
+  .baustein { background: var(--karte); border-radius: var(--rund); padding: 22px; box-shadow: 0 8px 24px rgba(27,58,102,.06); }
+  .baustein h3 { margin: 12px 0 4px; font-size: 19px; }
+  .baustein p { margin: 0; color: var(--grau); font-size: 15px; }
+
+  /* Funktionen */
+  section.funktion { padding: 70px 0; }
+  .funktion .raster { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .funktion.umgekehrt .text { order: 2; }
+  .eyebrow { color: var(--blau); font-weight: 600; font-size: 14px; letter-spacing: .4px; text-transform: uppercase; }
+  h2 { font-size: clamp(34px, 4.5vw, 52px); line-height: 1.05; letter-spacing: -1.2px; margin: 10px 0 16px; font-weight: 700; }
+  h2 .duenn { font-weight: 300; }
+  .funktion p { color: var(--grau); font-size: 18px; max-width: 480px; }
+  .liste { list-style: none; padding: 0; margin: 18px 0 0; }
+  .liste li { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; color: var(--tinte); }
+  .liste li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--blau); margin-top: 9px; flex: none; }
+  .bild { background: var(--pastell); border-radius: 32px; padding: 40px 20px 0; overflow: hidden; display: flex; justify-content: center; max-height: 560px; }
+  .bild img { width: 78%; max-width: 330px; align-self: flex-start; }
+
+  /* Leon */
+  .leon { padding: 80px 0; }
+  .leon .raster { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+  .leon img { width: 100%; border-radius: 28px; aspect-ratio: 4/5; object-fit: cover; object-position: 25% 20%; }
+  .leon blockquote { margin: 22px 0 0; padding: 0 0 0 18px; border-left: 3px solid var(--blau); font-size: 20px; color: var(--tinte); }
+
+  /* FAQ */
+  .faq { padding: 60px 0 90px; }
+  details { background: var(--karte); border-radius: 18px; padding: 18px 22px; margin: 10px 0; box-shadow: 0 6px 18px rgba(27,58,102,.05); }
+  summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; }
+  summary::after { content: "+"; color: var(--blau); font-weight: 400; font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--grau); margin: 10px 0 0; }
+
+  /* Schluss */
+  .schluss { text-align: center; padding: 80px 0; background: var(--pastell); }
+  .schluss h2 { margin-top: 18px; }
+  footer { padding: 30px 0 40px; color: var(--grau); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer nav { gap: 20px; }
+
+  /* Einblenden beim Scrollen */
+  .rein { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .rein.da { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rein { opacity: 1; transform: none; transition: none; } }
+
+  @media (max-width: 860px) {
+    nav a.link { display: none; }
+    .start .raster, .funktion .raster, .leon .raster { grid-template-columns: 1fr; gap: 32px; }
+    .funktion.umgekehrt .text { order: 0; }
+    .bausteine { grid-template-columns: 1fr; }
+    .start { padding-top: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="ringe" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="5">
+        <circle cx="50" cy="35" r="23"/>
+        <circle cx="37" cy="57" r="23"/>
+        <circle cx="63" cy="57" r="23"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap kopf">
+    <a class="marke" href="#">
+      <svg width="30" height="30" style="color:var(--blau)"><use href="#ringe"/></svg>
+      <span><b>trio</b>athletics</span>
+    </a>
+    <nav>
+      <a class="link" href="#funktionen">Funktionen</a>
+      <a class="link" href="#leon">Über trio</a>
+      <a class="link" href="#faq">FAQ</a>
+      <a class="knopf" href="#laden"> Bald im App Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="start">
+    <div class="wrap raster">
+      <div class="rein">
+        <span class="kapsel">
+          <svg width="18" height="18" style="color:var(--blau)"><use href="#ringe"/></svg>
+          Dein Plan für Samstag steht.
+        </span>
+        <h1>Das ist <b>trio</b>.</h1>
+        <p class="untertitel">Athletik für Fußballer – rund um dein nächstes Spiel. Training, Ernährung und deine Mannschaft in einer App.</p>
+        <div class="knoepfe">
+          <a class="knopf" id="laden" href="#laden"> Bald im App Store</a>
+          <a class="knopf leise" href="#funktionen">So funktioniert's</a>
+        </div>
+      </div>
+      <div class="rein handy-raum">
+        <img class="handy handy-3d" id="handy3d" src="bilder/heute.png" alt="trio athletics: der Tag in der App">
+      </div>
+    </div>
+    <div class="wrap bausteine">
+      <div class="baustein rein">
+        <svg width="30" height="30" style="color:var(--blau)"><use href="#ringe"/></svg>
+        <h3>Athletik</h3><p>Kraft, Tempo, Sprünge und Prävention – passend zu deiner Position.</p>
+      </div>
+      <div class="baustein rein">
+        <svg width="30" height="30" style="color:var(--blau)"><use href="#ringe"/></svg>
+        <h3>Plan</h3><p>Deine Woche richtet sich nach dem nächsten Spiel – nicht umgekehrt.</p>
+      </div>
+      <div class="baustein rein">
+        <svg width="30" height="30" style="color:var(--blau)"><use href="#ringe"/></svg>
+        <h3>Ernährung</h3><p>Was du wann isst – vom Frühstück bis nach dem Abpfiff.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="funktion" id="funktionen">
+    <div class="wrap raster">
+      <div class="text rein">
+        <div class="eyebrow">Dein Plan</div>
+        <h2>Der Plan, der <span class="duenn">dein Spiel kennt.</span></h2>
+        <p>Trag ein, wann du spielst und trainierst. trio plant daraus jeden Tag die passende Einheit.</p>
+        <ul class="liste">
+          <li>Harte Einheiten mit Abstand zum Spiel, locker kurz davor</li>
+          <li>Am Tag vor dem Spiel eine kurze Aktivierung</li>
+          <li>Training mit der Mannschaft und Gym in einer Woche</li>
+        </ul>
+      </div>
+      <div class="bild rein"><img src="bilder/kalender.png" alt="Kalender mit Spielen und Training"></div>
+    </div>
+  </section>
+
+  <section class="funktion umgekehrt">
+    <div class="wrap raster">
+      <div class="text rein">
+        <div class="eyebrow">Ernährung</div>
+        <h2>Essen nach <span class="duenn">Anpfiff-Zeit.</span></h2>
+        <p>Am Spieltag Kohlenhydrate vor dem Spiel, Eiweiß danach. Mit Zeitleiste, Rezepten und einem Essensplan für die Woche.</p>
+      </div>
+      <div class="bild rein"><img src="bilder/ernaehrung.png" alt="Ernährung rund um das Spiel"></div>
+    </div>
+  </section>
+
+  <section class="funktion">
+    <div class="wrap raster">
+      <div class="text rein">
+        <div class="eyebrow">Nach der Einheit</div>
+        <h2>Geschafft. <span class="duenn">Und geteilt.</span></h2>
+        <p>Nach jeder Einheit ein Bild für Strava oder deine Story – auf Wunsch mit deinem Puls von der Apple Watch oder anderen Uhren über Apple Health.</p>
+      </div>
+      <div class="bild rein"><img src="bilder/geschafft.png" alt="Bild nach der Einheit zum Teilen"></div>
+    </div>
+  </section>
+
+  <section class="funktion umgekehrt">
+    <div class="wrap raster">
+      <div class="text rein">
+        <div class="eyebrow">Mannschaft</div>
+        <h2>Wer hat diese <span class="duenn">Woche trainiert?</span></h2>
+        <p>Gründe deine Mannschaft und teile den Code in eure Gruppe. Ihr seht, wer trainiert hat – und wer in der Rangliste vorne liegt.</p>
+      </div>
+      <div class="bild rein"><img src="bilder/mannschaft.png" alt="Mannschaft mit Wochenübersicht"></div>
+    </div>
+  </section>
+
+  <section class="funktion">
+    <div class="wrap raster">
+      <div class="text rein">
+        <div class="eyebrow">Programme</div>
+        <h2>Pause oder verletzt? <span class="duenn">Es gibt einen Plan.</span></h2>
+        <p>Comeback nach Verletzung Schritt für Schritt, Pläne für Sommer- und Winterpause und Fokus-Programme für Leiste, Antritt und Sprungkraft.</p>
+      </div>
+      <div class="bild rein"><img src="bilder/programme.png" alt="Programme in der App"></div>
+    </div>
+  </section>
+
+  <section class="leon" id="leon">
+    <div class="wrap raster">
+      <img class="rein" src="bilder/leon.jpg" alt="Leon, Gründer von trio athletics">
+      <div class="rein">
+        <div class="eyebrow">Wer dahintersteckt</div>
+        <h2>Ich bin <span style="color:var(--blau)">Leon.</span></h2>
+        <p style="color:var(--grau);font-size:18px">Eine Schambeinentzündung hat mich ausgebremst. Das war der Grund, warum ich mit Athletiktraining angefangen habe. Seit drei Jahren beschäftige ich mich jetzt aktiv damit: Kraft, Tempo, Prävention und wie das alles in eine echte Fußballwoche passt.</p>
+        <blockquote>trio ist der Plan, den ich mir damals gewünscht hätte.</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <div class="eyebrow rein">Fragen</div>
+      <h2 class="rein">Gut zu wissen.</h2>
+      <details class="rein"><summary>Was kostet trio?</summary><p>trio kannst du gratis laden. Zum Start sind auch alle Pro-Funktionen frei – Pausenpläne, Fokus-Programme, Essensplan und Diagramme. Später gibt es Pro als optionales Abo.</p></details>
+      <details class="rein"><summary>Brauche ich ein Gym?</summary><p>Nein. Du sagst der App, wo du trainierst – im Gym, zu Hause oder auf dem Platz – und sie wählt passende Übungen.</p></details>
+      <details class="rein"><summary>Auf welchen Geräten läuft trio?</summary><p>Auf dem iPhone. Eine Android-Version ist im Moment nicht geplant.</p></details>
+      <details class="rein"><summary>Funktioniert trio mit meiner Uhr?</summary><p>Ja, über Apple Health: Apple Watch, Whoop und andere Uhren, die ihre Werte dorthin schicken. trio nutzt Schlaf, Ruhepuls, HRV und deinen Puls während der Einheit. Die Werte bleiben auf deinem iPhone.</p></details>
+      <details class="rein"><summary>Was passiert mit meinen Daten?</summary><p>Dein Konto und deine Trainingsdaten liegen auf Servern in Frankfurt am Main. Details stehen in der <a href="https://leonrcr.github.io/trio-athletics-legal/">Datenschutzerklärung</a>.</p></details>
+    </div>
+  </section>
+
+  <section class="schluss">
+    <div class="wrap rein">
+      <svg width="64" height="64" style="color:var(--blau)"><use href="#ringe"/></svg>
+      <h2>Bald im App Store.</h2>
+      <p style="color:var(--grau);font-size:18px;margin:0 0 26px">Folg <a href="https://www.instagram.com/trioathletics.app/">@trioathletics.app</a> auf Instagram, dann verpasst du den Start nicht.</p>
+      <div class="knoepfe" style="justify-content:center">
+        <a class="knopf" href="#laden"> Bald im App Store</a>
+        <a class="knopf leise" href="https://www.instagram.com/trioathletics.app/">Instagram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 trio athletics</span>
+    <nav>
+      <a href="https://leonrcr.github.io/trio-athletics-legal/">Datenschutz</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="https://leonrcr.github.io/trio-athletics-legal/support/">Support</a>
+      <a href="https://www.instagram.com/trioathletics.app/">Instagram</a>
+      <a href="mailto:support.trioathletics@gmail.com">Kontakt</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Abschnitte blenden beim Scrollen weich ein.
+  const beobachter = new IntersectionObserver((eintraege) => {
+    for (const e of eintraege) {
+      if (e.isIntersecting) { e.target.classList.add('da'); beobachter.unobserve(e.target); }
+    }
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.rein').forEach((el) => beobachter.observe(el));
+
+  // Das Startbild kippt ein wenig mit der Maus (nur am Computer).
+  const handy = document.getElementById('handy3d');
+  const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (handy && !ruhig && window.matchMedia('(pointer: fine)').matches) {
+    window.addEventListener('mousemove', (e) => {
+      const x = e.clientX / window.innerWidth - 0.5;
+      const y = e.clientY / window.innerHeight - 0.5;
+      handy.style.transform =
+        `rotateY(${-20 + x * 10}deg) rotateX(${8 - y * 8}deg) rotateZ(3deg)`;
+    });
+  }
+</script>
+</body>
+</html>
