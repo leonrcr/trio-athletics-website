@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" class="nojs">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -56,41 +56,96 @@
   .knopf.leise { background: transparent; color: var(--tinte); border: 1px solid var(--linie); }
   .knopf .klein { font-weight: 400; opacity: .7; }
 
-  /* Start */
-  .start { position: relative; overflow: hidden; padding: 72px 0 40px; }
-  .start::before {
-    content: ""; position: absolute; inset: -20% -10% auto auto;
-    width: 720px; height: 720px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(142,194,255,.55), rgba(142,194,255,0) 65%);
-    pointer-events: none;
+  /* Start: dunkel, feines Raster, Woerter blenden nacheinander ein */
+  .start {
+    position: relative; overflow: hidden; isolation: isolate;
+    padding: 120px 0 90px; margin-top: -65px;
+    background: radial-gradient(1200px 700px at 78% 18%, #12305C 0%, rgba(18,48,92,0) 60%),
+                linear-gradient(160deg, #0A1222 0%, #05070D 55%, #0B1628 100%);
+    color: #EEF3FA;
   }
-  .start .raster { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 40px; position: relative; }
-  .kapsel {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: var(--karte); border-radius: 999px; padding: 8px 14px;
-    box-shadow: 0 8px 24px rgba(27,58,102,.10);
-    font-size: 14px; color: var(--grau);
-  }
-  h1 { font-size: clamp(48px, 7vw, 88px); line-height: 1.0; margin: 22px 0 18px; letter-spacing: -2px; font-weight: 300; }
-  h1 b { color: var(--blau); font-weight: 700; letter-spacing: -3px; }
-  .untertitel { font-size: clamp(18px, 2.2vw, 22px); color: var(--grau); max-width: 520px; margin: 0 0 30px; }
-  .knoepfe { display: flex; gap: 12px; flex-wrap: wrap; }
-  .handy { width: 100%; max-width: 380px; display: block; margin: 0 auto; filter: drop-shadow(0 30px 60px rgba(27,58,102,.18)); }
-  /* Startbild schraeg im Raum (3D); folgt leicht der Maus. */
-  .handy-raum { perspective: 1400px; }
+  .start .raster { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 40px; position: relative; z-index: 2; }
+  .hintergrund { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .linie { stroke: #7FA6D9; stroke-width: .6; stroke-dasharray: 5 6; stroke-dashoffset: 1200; opacity: 0;
+           animation: linie-zeichnen 2.4s ease-out forwards; }
+  @keyframes linie-zeichnen { 0% { stroke-dashoffset: 1200; opacity: 0; } 40% { opacity: .35; } 100% { stroke-dashoffset: 0; opacity: .18; } }
+  .punkt { fill: #8EC2FF; opacity: 0; animation: pulsieren 3.2s ease-in-out infinite; }
+  @keyframes pulsieren { 0%, 100% { opacity: .15; } 50% { opacity: .55; } }
+  .ecke { position: absolute; width: 34px; height: 34px; border: 1px solid rgba(142,194,255,.22); opacity: 0;
+          animation: erscheinen 1s ease-out forwards; z-index: 1; }
+  .ecke.ol { top: 84px; left: 24px; border-right: 0; border-bottom: 0; }
+  .ecke.or { top: 84px; right: 24px; border-left: 0; border-bottom: 0; }
+  .ecke.ul { bottom: 24px; left: 24px; border-right: 0; border-top: 0; }
+  .ecke.ur { bottom: 24px; right: 24px; border-left: 0; border-top: 0; }
+  .schwebe { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #8EC2FF; opacity: 0;
+             animation: schweben 6s ease-in-out infinite; z-index: 1; }
+  @keyframes schweben { 0%,100% { transform: translate(0,0); opacity: .15; } 30% { transform: translate(6px,-14px); opacity: .6; }
+                        60% { transform: translate(-4px,-6px); opacity: .35; } 80% { transform: translate(8px,-18px); opacity: .7; } }
+  #lichtschein { position: absolute; width: 520px; height: 520px; border-radius: 50%; pointer-events: none; z-index: 1;
+                 background: radial-gradient(circle, rgba(46,155,255,.18), rgba(46,155,255,0) 65%);
+                 transform: translate(-50%,-50%); opacity: 0; transition: opacity .4s ease; left: 0; top: 0; }
+  .mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; text-transform: uppercase;
+          letter-spacing: .22em; font-size: 12px; }
+  .start .mono { color: #8EC2FF; display: flex; align-items: center; gap: 12px; }
+  .start .mono::before { content: ""; width: 28px; height: 1px; background: linear-gradient(90deg, transparent, #8EC2FF); }
+  h1 { font-size: clamp(52px, 7.4vw, 96px); line-height: .98; margin: 22px 0 22px; letter-spacing: -2.5px; font-weight: 250; color: #F6F9FD; }
+  h1 b, h1 b .wort { font-weight: 750; letter-spacing: -3px;
+         background: linear-gradient(120deg, #8EC2FF 0%, #2E9BFF 45%, #1A73D9 100%);
+         -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .js h1 b { background: none; }
+  .untertitel { font-size: clamp(18px, 2.1vw, 21px); color: #A9B6C9; max-width: 520px; margin: 0 0 34px; font-weight: 400; }
+  .start .knopf { background: #fff; color: var(--tinte); box-shadow: 0 10px 30px rgba(46,155,255,.25); }
+  .start .knopf.leise { background: rgba(255,255,255,.04); color: #EEF3FA; border: 1px solid rgba(255,255,255,.16); box-shadow: none; }
+  .start .hinweis { margin-top: 18px; color: #7C8AA0; font-size: 13px; }
+  .handy { width: 100%; max-width: 380px; display: block; margin: 0 auto; }
+  /* Die Handy-Bilder haben schwarze statt durchsichtiger Ecken: rund abschneiden
+     (Eckradius des Handys: ca. 104 von 830 x 1748 Pixeln). */
+  .handy, .bild img { border-radius: 12.5% / 5.95%; }
+  .handy-raum { perspective: 1400px; position: relative; }
+  .handy-raum::before { content: ""; position: absolute; left: 50%; top: 50%; width: 420px; height: 420px; transform: translate(-50%,-50%);
+                        background: radial-gradient(circle, rgba(46,155,255,.35), rgba(46,155,255,0) 65%); pointer-events: none; }
   .handy-3d {
+    position: relative;
     transform: rotateY(-20deg) rotateX(8deg) rotateZ(3deg);
     transform-style: preserve-3d;
     transition: transform .6s cubic-bezier(.2,.7,.2,1);
-    filter: drop-shadow(-30px 40px 50px rgba(27,58,102,.25));
+    filter: drop-shadow(-30px 40px 60px rgba(0,0,0,.55));
   }
-  @media (prefers-reduced-motion: reduce) { .handy-3d { transition: none; } }
 
-  /* Drei Bausteine */
-  .bausteine { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 40px 0 20px; }
-  .baustein { background: var(--karte); border-radius: var(--rund); padding: 22px; box-shadow: 0 8px 24px rgba(27,58,102,.06); }
-  .baustein h3 { margin: 12px 0 4px; font-size: 19px; }
-  .baustein p { margin: 0; color: var(--grau); font-size: 15px; }
+  /* Woerter: nacheinander aus der Unschaerfe (nur mit JavaScript versteckt) */
+  .js .wort { display: inline-block; opacity: 0; transform: translateY(26px) scale(.9); filter: blur(10px); }
+  .js .wort.da { animation: wort-rein .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes wort-rein { 60% { opacity: .9; filter: blur(1px); } 100% { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes erscheinen { to { opacity: 1; } }
+
+  /* Kopf ueber dem dunklen Start: hell, beim Scrollen wieder Glas */
+  header.dunkel { background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  header.dunkel .marke, header.dunkel nav a.link { color: #E6EDF7; }
+  header.dunkel nav a.link:hover { color: #fff; }
+  header.dunkel .knopf { background: #fff; color: var(--tinte); }
+  header { transition: background .3s ease, border-color .3s ease; }
+
+  /* Zahlenleiste */
+  .zahlen { background: #070B14; color: #DDE6F2; border-top: 1px solid rgba(255,255,255,.06); }
+  .zahlen .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .zahl { padding: 26px 20px; border-left: 1px solid rgba(255,255,255,.07); }
+  .zahl:first-child { border-left: 0; }
+  .zahl b { display: block; font-size: 30px; font-weight: 700; letter-spacing: -.8px; color: #fff; }
+  .zahl span { color: #8393A8; }
+
+  /* Die drei Ringe */
+  .trio { padding: 96px 0 30px; }
+  .trio .kopfzeile { max-width: 640px; }
+  .figuren { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+  .figur { background: var(--karte); border-radius: 28px; padding: 8px 26px 28px; box-shadow: 0 10px 30px rgba(27,58,102,.07);
+           border: 1px solid var(--linie); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
+  .figur:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(27,58,102,.12); }
+  .figur img { width: 62%; display: block; margin: 0 auto -6px; transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
+  .figur:hover img { transform: translateY(-10px) rotate(-3deg); }
+  .figur .rolle { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .figur h3 { margin: 4px 0 6px; font-size: 26px; letter-spacing: -.5px; }
+  .figur p { margin: 0; color: var(--grau); }
+  .eyebrow.mono { font-weight: 500; }
 
   /* Funktionen */
   section.funktion { padding: 70px 0; }
@@ -130,14 +185,24 @@
   /* Einblenden beim Scrollen */
   .rein { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
   .rein.da { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .rein { opacity: 1; transform: none; transition: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .rein { opacity: 1; transform: none; transition: none; }
+    .js .wort { opacity: 1; transform: none; filter: none; }
+    .js .wort.da { animation: none; }
+    .linie, .punkt, .ecke, .schwebe { animation: none; opacity: .2; }
+    .handy-3d { transition: none; }
+    #lichtschein { display: none; }
+  }
 
   @media (max-width: 860px) {
     nav a.link { display: none; }
     .start .raster, .funktion .raster, .leon .raster { grid-template-columns: 1fr; gap: 32px; }
     .funktion.umgekehrt .text { order: 0; }
-    .bausteine { grid-template-columns: 1fr; }
-    .start { padding-top: 40px; }
+    .figuren { grid-template-columns: 1fr; }
+    .start { padding: 100px 0 60px; }
+    .zahlen .wrap { grid-template-columns: repeat(2, 1fr); }
+    .zahl:nth-child(3) { border-left: 0; }
+    .ecke { display: none; }
   }
 </style>
 </head>
@@ -155,7 +220,7 @@
   </defs>
 </svg>
 
-<header>
+<header class="dunkel" id="kopf">
   <div class="wrap kopf">
     <a class="marke" href="#">
       <svg width="30" height="30" style="color:var(--blau)"><use href="#ringe"/></svg>
@@ -163,6 +228,7 @@
     </a>
     <nav>
       <a class="link" href="#funktionen">Funktionen</a>
+      <a class="link" href="#trio">Das Team</a>
       <a class="link" href="#leon">Über trio</a>
       <a class="link" href="#faq">FAQ</a>
       <a class="knopf" href="https://apps.apple.com/de/app/trio-athletics/id6833558195"> Im App Store laden</a>
@@ -171,36 +237,85 @@
 </header>
 
 <main>
-  <section class="start">
+  <section class="start" id="start">
+    <svg class="hintergrund" aria-hidden="true">
+      <defs>
+        <pattern id="gitter" width="64" height="64" patternUnits="userSpaceOnUse">
+          <path d="M 64 0 L 0 0 0 64" fill="none" stroke="rgba(127,166,217,.07)" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#gitter)"/>
+      <line class="linie" x1="0" y1="22%" x2="100%" y2="22%" style="animation-delay:.4s"/>
+      <line class="linie" x1="0" y1="82%" x2="100%" y2="82%" style="animation-delay:.9s"/>
+      <line class="linie" x1="12%" y1="0" x2="12%" y2="100%" style="animation-delay:1.4s"/>
+      <line class="linie" x1="88%" y1="0" x2="88%" y2="100%" style="animation-delay:1.9s"/>
+      <circle class="punkt" cx="12%" cy="22%" r="2.5" style="animation-delay:2.6s"/>
+      <circle class="punkt" cx="88%" cy="22%" r="2.5" style="animation-delay:2.9s"/>
+      <circle class="punkt" cx="12%" cy="82%" r="2.5" style="animation-delay:3.2s"/>
+      <circle class="punkt" cx="88%" cy="82%" r="2.5" style="animation-delay:3.5s"/>
+    </svg>
+    <span class="ecke ol" style="animation-delay:2.2s"></span>
+    <span class="ecke or" style="animation-delay:2.4s"></span>
+    <span class="ecke ul" style="animation-delay:2.6s"></span>
+    <span class="ecke ur" style="animation-delay:2.8s"></span>
+    <span class="schwebe" style="top:30%;left:8%;animation-delay:.5s"></span>
+    <span class="schwebe" style="top:68%;left:46%;animation-delay:1.6s"></span>
+    <span class="schwebe" style="top:18%;left:58%;animation-delay:2.4s"></span>
+    <span class="schwebe" style="top:76%;left:93%;animation-delay:3.1s"></span>
+    <div id="lichtschein" aria-hidden="true"></div>
+
     <div class="wrap raster">
-      <div class="rein">
-        <span class="kapsel">
-          <svg width="18" height="18" style="color:var(--blau)"><use href="#ringe"/></svg>
-          Dein Plan für Samstag steht.
-        </span>
-        <h1>Das ist <b>trio</b>.</h1>
-        <p class="untertitel">Athletik für Fußballer – rund um dein nächstes Spiel. Training, Ernährung und deine Mannschaft in einer App.</p>
-        <div class="knoepfe">
+      <div>
+        <div class="mono" data-woerter data-ab="200">Athletik für Fußballer</div>
+        <h1 data-woerter data-ab="550">Das ist <b>trio.</b></h1>
+        <p class="untertitel" data-woerter data-ab="1150" data-schritt="45">Dein Plan rund um dein nächstes Spiel. Training, Ernährung und Erholung – in einer App.</p>
+        <div class="knoepfe rein">
           <a class="knopf" id="laden" href="https://apps.apple.com/de/app/trio-athletics/id6833558195"> Im App Store laden</a>
-          <a class="knopf leise" href="#funktionen">So funktioniert's</a>
+          <a class="knopf leise" href="#trio">Lern das Team kennen</a>
         </div>
+        <div class="hinweis rein">Gratis laden · iPhone · Deutsch &amp; Englisch</div>
       </div>
       <div class="rein handy-raum">
         <img class="handy handy-3d" id="handy3d" src="bilder/heute.png" alt="trio athletics: der Tag in der App">
       </div>
     </div>
-    <div class="wrap bausteine">
-      <div class="baustein rein">
-        <svg width="30" height="30" style="color:var(--blau)"><use href="#ringe"/></svg>
-        <h3>Athletik</h3><p>Kraft, Tempo, Sprünge und Prävention – passend zu deiner Position.</p>
+  </section>
+
+  <section class="zahlen" aria-label="trio in Zahlen">
+    <div class="wrap">
+      <div class="zahl"><b>99</b><span>Übungen mit Anleitung</span></div>
+      <div class="zahl"><b>39</b><span>Rezepte für Spiel und Training</span></div>
+      <div class="zahl"><b>3–8</b><span>Wochen Pausenplan nach Wahl</span></div>
+      <div class="zahl"><b>FRA</b><span>Daten auf Servern in Frankfurt</span></div>
+    </div>
+  </section>
+
+  <section class="trio" id="trio">
+    <div class="wrap">
+      <div class="kopfzeile rein">
+        <div class="eyebrow mono">Drei Ringe · drei Säulen</div>
+        <h2>Training allein <span class="duenn">reicht nicht.</span></h2>
+        <p style="color:var(--grau);font-size:18px;margin:0">Ringo will immer nur trainieren. Mampf und Matze zeigen ihm, wo bei Essen und Erholung noch Leistung steckt. Zusammen sind sie trio.</p>
       </div>
-      <div class="baustein rein">
-        <svg width="30" height="30" style="color:var(--blau)"><use href="#ringe"/></svg>
-        <h3>Plan</h3><p>Deine Woche richtet sich nach dem nächsten Spiel – nicht umgekehrt.</p>
-      </div>
-      <div class="baustein rein">
-        <svg width="30" height="30" style="color:var(--blau)"><use href="#ringe"/></svg>
-        <h3>Ernährung</h3><p>Was du wann isst – vom Frühstück bis nach dem Abpfiff.</p>
+      <div class="figuren">
+        <div class="figur rein">
+          <img src="bilder/ringo.png" alt="Ringo, ein blauer Ring mit Augen">
+          <div class="rolle" style="color:#1A73D9">Training</div>
+          <h3>Ringo</h3>
+          <p>Kraft, Tempo, Sprünge und Prävention – geplant rund um dein nächstes Spiel und passend zu deiner Position.</p>
+        </div>
+        <div class="figur rein">
+          <img src="bilder/mampf.png" alt="Mampf, ein hellblauer Ring mit Banane">
+          <div class="rolle" style="color:#3B9CF0">Ernährung</div>
+          <h3>Mampf</h3>
+          <p>Was du wann isst – vom Frühstück bis nach dem Abpfiff. Mit Rezepten und Einkaufsliste.</p>
+        </div>
+        <div class="figur rein">
+          <img src="bilder/matze.png" alt="Matze, ein dunkelblauer Ring mit Schlafmütze">
+          <div class="rolle" style="color:#0E3F9E">Erholung</div>
+          <h3>Matze</h3>
+          <p>Wann Pause mehr bringt: nach dem Spiel, nach einer kurzen Nacht und in der Winterpause.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -208,7 +323,7 @@
   <section class="funktion" id="funktionen">
     <div class="wrap raster">
       <div class="text rein">
-        <div class="eyebrow">Dein Plan</div>
+        <div class="eyebrow mono">01 · Dein Plan</div>
         <h2>Der Plan, der <span class="duenn">dein Spiel kennt.</span></h2>
         <p>Trag ein, wann du spielst und trainierst. trio plant daraus jeden Tag die passende Einheit.</p>
         <ul class="liste">
@@ -224,7 +339,7 @@
   <section class="funktion umgekehrt">
     <div class="wrap raster">
       <div class="text rein">
-        <div class="eyebrow">Ernährung</div>
+        <div class="eyebrow mono">02 · Ernährung</div>
         <h2>Essen nach <span class="duenn">Anpfiff-Zeit.</span></h2>
         <p>Am Spieltag Kohlenhydrate vor dem Spiel, Eiweiß danach. Mit Zeitleiste, Rezepten und einem Essensplan für die Woche.</p>
       </div>
@@ -235,7 +350,7 @@
   <section class="funktion">
     <div class="wrap raster">
       <div class="text rein">
-        <div class="eyebrow">Nach der Einheit</div>
+        <div class="eyebrow mono">03 · Nach der Einheit</div>
         <h2>Geschafft. <span class="duenn">Und geteilt.</span></h2>
         <p>Nach jeder Einheit ein Bild für Strava oder deine Story – auf Wunsch mit deinem Puls von der Apple Watch oder anderen Uhren über Apple Health.</p>
       </div>
@@ -246,7 +361,7 @@
   <section class="funktion umgekehrt">
     <div class="wrap raster">
       <div class="text rein">
-        <div class="eyebrow">Mannschaft</div>
+        <div class="eyebrow mono">04 · Mannschaft</div>
         <h2>Wer hat diese <span class="duenn">Woche trainiert?</span></h2>
         <p>Gründe deine Mannschaft und teile den Code in eure Gruppe. Ihr seht, wer trainiert hat – und wer in der Rangliste vorne liegt.</p>
       </div>
@@ -257,9 +372,9 @@
   <section class="funktion">
     <div class="wrap raster">
       <div class="text rein">
-        <div class="eyebrow">Programme</div>
+        <div class="eyebrow mono">05 · Programme</div>
         <h2>Pause oder verletzt? <span class="duenn">Es gibt einen Plan.</span></h2>
-        <p>Comeback nach Verletzung Schritt für Schritt, Pläne für Sommer- und Winterpause und Fokus-Programme für Leiste, Antritt und Sprungkraft.</p>
+        <p>Comeback nach Verletzung Schritt für Schritt, Pläne für Sommer- und Winterpause in der Länge deiner Pause und Fokus-Programme für Leiste, Antritt und Sprungkraft.</p>
       </div>
       <div class="bild rein"><img src="bilder/programme.png" alt="Programme in der App"></div>
     </div>
@@ -269,7 +384,7 @@
     <div class="wrap raster">
       <img class="rein" src="bilder/leon.jpg" alt="Leon, Gründer von trio athletics">
       <div class="rein">
-        <div class="eyebrow">Wer dahintersteckt</div>
+        <div class="eyebrow mono">Wer dahintersteckt</div>
         <h2>Ich bin <span style="color:var(--blau)">Leon.</span></h2>
         <p style="color:var(--grau);font-size:18px">Eine Schambeinentzündung hat mich ausgebremst. Das war der Grund, warum ich mit Athletiktraining angefangen habe. Seit drei Jahren beschäftige ich mich jetzt aktiv damit: Kraft, Tempo, Prävention und wie das alles in eine echte Fußballwoche passt.</p>
         <blockquote>trio ist der Plan, den ich mir damals gewünscht hätte.</blockquote>
@@ -279,7 +394,7 @@
 
   <section class="faq" id="faq">
     <div class="wrap">
-      <div class="eyebrow rein">Fragen</div>
+      <div class="eyebrow mono rein">Fragen</div>
       <h2 class="rein">Gut zu wissen.</h2>
       <details class="rein"><summary>Was kostet trio?</summary><p>trio kannst du gratis laden. Zum Start sind auch alle Pro-Funktionen frei – Pausenpläne, Fokus-Programme, Essensplan und Diagramme. Später gibt es Pro als optionales Abo.</p></details>
       <details class="rein"><summary>Brauche ich ein Gym?</summary><p>Nein. Du sagst der App, wo du trainierst – im Gym, zu Hause oder auf dem Platz – und sie wählt passende Übungen.</p></details>
@@ -316,6 +431,37 @@
 </footer>
 
 <script>
+  document.documentElement.classList.replace('nojs', 'js');
+  const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Woerter einzeln einpacken und nacheinander einblenden.
+  document.querySelectorAll('[data-woerter]').forEach((el) => {
+    const ab = +(el.dataset.ab || 0), schritt = +(el.dataset.schritt || 140);
+    let i = 0;
+    const packen = (knoten) => {
+      [...knoten.childNodes].forEach((k) => {
+        if (k.nodeType === 3) {
+          const teile = k.textContent.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          teile.forEach((t) => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.append(t); return; }
+            const s = document.createElement('span');
+            s.className = 'wort'; s.textContent = t;
+            s.dataset.verz = ab + (i++) * schritt;
+            frag.append(s);
+          });
+          k.replaceWith(frag);
+        } else if (k.nodeType === 1) { packen(k); }
+      });
+    };
+    packen(el);
+  });
+  document.querySelectorAll('.wort').forEach((w) => {
+    if (ruhig) { w.classList.add('da'); return; }
+    setTimeout(() => w.classList.add('da'), +w.dataset.verz);
+  });
+
   // Abschnitte blenden beim Scrollen weich ein.
   const beobachter = new IntersectionObserver((eintraege) => {
     for (const e of eintraege) {
@@ -324,16 +470,27 @@
   }, { threshold: 0.15 });
   document.querySelectorAll('.rein').forEach((el) => beobachter.observe(el));
 
-  // Das Startbild kippt ein wenig mit der Maus (nur am Computer).
+  // Kopfzeile: hell auf dem dunklen Start, danach Glas.
+  const kopf = document.getElementById('kopf');
+  const start = document.getElementById('start');
+  const kopfPruefen = () => kopf.classList.toggle('dunkel', start.getBoundingClientRect().bottom > 70);
+  window.addEventListener('scroll', kopfPruefen, { passive: true });
+  kopfPruefen();
+
+  // Maus: Lichtschein im Start, Startbild kippt leicht (nur am Computer).
   const handy = document.getElementById('handy3d');
-  const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (handy && !ruhig && window.matchMedia('(pointer: fine)').matches) {
-    window.addEventListener('mousemove', (e) => {
+  const schein = document.getElementById('lichtschein');
+  if (!ruhig && window.matchMedia('(pointer: fine)').matches) {
+    start.addEventListener('mousemove', (e) => {
+      const r = start.getBoundingClientRect();
+      schein.style.left = (e.clientX - r.left) + 'px';
+      schein.style.top = (e.clientY - r.top) + 'px';
+      schein.style.opacity = 1;
       const x = e.clientX / window.innerWidth - 0.5;
       const y = e.clientY / window.innerHeight - 0.5;
-      handy.style.transform =
-        `rotateY(${-20 + x * 10}deg) rotateX(${8 - y * 8}deg) rotateZ(3deg)`;
+      handy.style.transform = `rotateY(${-20 + x * 10}deg) rotateX(${8 - y * 8}deg) rotateZ(3deg)`;
     });
+    start.addEventListener('mouseleave', () => { schein.style.opacity = 0; });
   }
 </script>
 </body>
